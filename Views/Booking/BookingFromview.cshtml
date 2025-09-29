@@ -1,0 +1,33 @@
+@model TMS.Models.Tour
+@{
+    ViewData["Title"] = "Book Tour";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-7">
+            <img src="@Model.ImageUrl" alt="@Model.Title" class="img-fluid rounded shadow-lg" />
+        </div>
+        <div class="col-md-5">
+            <h1 class="display-5">@Model.Title</h1>
+            <p class="lead text-muted"><i class="fas fa-map-marker-alt"></i> @Model.Location</p>
+            <hr />
+            <p>@Model.Description</p>
+            <ul class="list-group list-group-flush mb-4">
+                <li class="list-group-item"><strong>Duration:</strong> @Model.Duration</li>
+                <li class="list-group-item"><strong>Price:</strong> @Model.Price.ToString("C") / person</li>
+            </ul>
+
+            <form asp-action="Create" method="post">
+                <input type="hidden" name="TourId" value="@Model.TourId" />
+                <div class="mb-3">
+                    <label for="NumberOfPeople" class="form-label fw-bold">How many people are traveling?</label>
+                    <input type="number" name="NumberOfPeople" class="form-control" value="1" min="1" max="20" required />
+                </div>
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-primary btn-lg">Confirm Booking</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

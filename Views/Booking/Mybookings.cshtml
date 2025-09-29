@@ -1,0 +1,42 @@
+@model List<TMS.Models.BookingHistoryViewModel>
+@{
+    ViewData["Title"] = "My Bookings";
+}
+
+<div class="container mt-4">
+    <h1 class="mb-4">My Booking History</h1>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="list-group shadow-sm">
+            @foreach (var booking in Model)
+            {
+                <div class="list-group-item list-group-item-action flex-column align-items-start mb-3 rounded">
+                    <div class="d-flex w-100 justify-content-between">
+                        <h5 class="mb-1 fw-bold">@booking.TourTitle</h5>
+                        <small>Booked on: @booking.BookingDate.ToString("yyyy-MM-dd")</small>
+                    </div>
+                    <p class="mb-1"><i class="fas fa-map-marker-alt me-2 text-muted"></i>@booking.Location</p>
+                    <p class="mb-1"><strong><i class="fas fa-users me-2 text-muted"></i>Guests:</strong> @booking.NumberOfPeople</p>
+                    <div>
+                        @{
+                            var statusClass = "bg-secondary";
+                            if (booking.Status == "Confirmed") { statusClass = "bg-success"; }
+                            else if (booking.Status == "Pending" || booking.Status == "Awaiting Payment") { statusClass = "bg-warning text-dark"; }
+                            else if (booking.Status == "Cancelled" || booking.Status == "Failed") { statusClass = "bg-danger"; }
+                        }
+                        <strong>Status:</strong> <span class="badge @statusClass">@booking.Status</span>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="text-center p-5 border rounded">
+            <p class="fs-4">You have not made any bookings yet.</p>
+            <a asp-controller="Home" asp-action="Index" class="btn btn-primary mt-3">Explore Tours</a>
+        </div>
+    }
+</div>
+

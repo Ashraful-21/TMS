@@ -1,0 +1,23 @@
+@model TMS.Models.User
+@{
+    ViewData["Title"] = "Delete User";
+}
+
+<h1>Delete Confirmation</h1>
+<h3 class="text-danger">Are you sure you want to permanently delete this user?</h3>
+
+<div>
+    <h4>User Details</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">Full Name</dt>
+        <dd class="col-sm-9">@Model.FullName</dd>
+        <dt class="col-sm-3">Username</dt>
+        <dd class="col-sm-9">@Model.Username</dd>
+    </dl>
+    
+    <form asp-action="DeleteUserConfirmed" asp-route-id="@Model.UserId" method="post">
+        <input type="submit" value="Delete" class="btn btn-danger" />
+        <a asp-controller="Admin" asp-action="ManageUsers" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>

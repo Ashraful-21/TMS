@@ -1,0 +1,25 @@
+@{
+    ViewData["Title"] = "Booking Submitted";
+}
+
+<div class="container text-center mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm p-4">
+                <div class="card-body">
+                    <i class="fas fa-hourglass-half fa-4x text-warning mb-3"></i>
+                    <h1 class="display-4">Thank You!</h1>
+                    <p class="lead">Your booking request has been submitted successfully.</p>
+                    <hr class="my-4">
+                    <p class="fs-5">
+                        Your booking is now <strong class="text-warning">Pending</strong>. You will be notified once it has been confirmed by our team.
+                    </p>
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-primary btn-lg mt-3">
+                        <i class="fas fa-home"></i> Back to Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

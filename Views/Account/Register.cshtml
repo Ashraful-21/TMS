@@ -1,0 +1,63 @@
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="tourism-bg d-flex align-items-center justify-content-center vh-100">
+    <div class="card shadow-lg border-0 rounded-4 tourism-card" style="width: 36rem;">
+        <div class="card-body p-5">
+            <h2 class="text-center mb-3 fw-bold text-tourism">🌴 Create Your Adventure Account 🌊</h2>
+            <p class="text-center text-muted mb-4">Join our travel community and explore amazing destinations! ✈️</p>
+
+            <form asp-action="Register" method="post"> 
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+    <div class="mb-3">
+        <label asp-for="FullName" class="form-label fw-semibold"></label>
+        <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-person-fill"></i></span>
+            <input asp-for="FullName" class="form-control" placeholder="Enter your full name" />
+        </div>
+        <span asp-validation-for="FullName" class="text-danger small"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label fw-semibold"></label>
+        <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-envelope-fill"></i></span>
+            <input asp-for="Email" class="form-control" placeholder="Enter your email" />
+        </div>
+        <span asp-validation-for="Email" class="text-danger small"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Username" class="form-label fw-semibold"></label>
+        <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-person-badge-fill"></i></span>
+            <input asp-for="Username" class="form-control" placeholder="Choose a username" />
+        </div>
+        <span asp-validation-for="Username" class="text-danger small"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Password" class="form-label fw-semibold"></label>
+        <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+            <input asp-for="Password" type="password" class="form-control" placeholder="Enter password" />
+        </div>
+        <span asp-validation-for="Password" class="text-danger small"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ConfirmPassword" class="form-label fw-semibold"></label>
+        <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-check-circle-fill"></i></span>
+            <input asp-for="ConfirmPassword" type="password" class="form-control" placeholder="Confirm password" />
+        </div>
+        <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+    </div>
+
+    <div class="d-grid">
+        <button type="submit" class="btn btn-primary btn-lg rounded-3">Register</button>
+    </div>
+</form>

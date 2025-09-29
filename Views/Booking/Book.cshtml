@@ -1,0 +1,132 @@
+@model TMS.Models.Tour
+@{
+    ViewData["Title"] = "Confirm Your Booking";
+    // Pre-format the price in a culture-invariant way for JavaScript.
+    var priceForJs = Model.Price.ToString("F2", System.Globalization.CultureInfo.InvariantCulture);
+}
+
+<div class="container mt-5 mb-5">
+    <div class="row">
+        <div class="col-12 text-center mb-4">
+            <h1 class="fw-bold">Review & Book Your Tour</h1>
+            <p class="text-muted fs-5">You're just one step away from your next adventure!</p>
+        </div>
+    </div>
+
+    <div class="row g-5">
+        <!-- Left Side: Tour Summary -->
+        <div class="col-lg-5">
+            <div class="card shadow-sm h-100">
+                <img src="@Model.ImageUrl" class="card-img-top" alt="@Model.Title">
+                <div class="card-body">
+                    <h3 class="card-title fw-bold">@Model.Title</h3>
+                    <p class="text-muted"><i class="fas fa-map-marker-alt me-2"></i>@Model.Location</p>
+                    <p class="text-muted"><i class="fas fa-clock me-2"></i>@Model.Duration</p>
+                    <hr>
+                    <p class="card-text">@Model.Description</p>
+                </div>
+                <div class="card-footer bg-light text-center">
+                    <div class="fs-5 text-muted">Price per Person</div>
+                    <div id="price-per-person" class="fs-3 fw-bold" data-price="@priceForJs">@Model.Price.ToString("C")</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side: Booking Form -->
+        <div class="col-lg-7">
+            <div class="card shadow-sm h-100">
+                <div class="card-body p-4 p-md-5">
+                    <form asp-controller="Booking" asp-action="Create" method="post">
+                        <input type="hidden" name="tourId" value="@Model.TourId" />
+
+                        <!-- Section: Your Details -->
+                        <h4 class="fw-bold mb-3">Your Details</h4>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label for="fullName" class="form-label">Full Name</label>
+                                <input type="text" class="form-control" id="fullName" name="fullName" placeholder="Enter your full name" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="email" class="form-label">Email Address</label>
+                                <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email" required>
+                            </div>
+                        </div>
+
+                        <!-- Section: Booking Details -->
+                        <h4 class="fw-bold mb-3">Booking Details</h4>
+                        <div class="row align-items-center mb-3">
+                            <div class="col">
+                                <label for="numberOfPeople" class="form-label fs-5">Number of People</label>
+                                <input type="number" class="form-control form-control-lg" id="numberOfPeople" name="numberOfPeople" value="1" min="1" required>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-primary text-center mt-4">
+                            <span class="fs-5">Total Price</span>
+                            <h3 id="totalPrice" class="fw-bold mb-0">@Model.Price.ToString("C")</h3>
+                        </div>
+
+                        <div class="d-grid mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg fw-bold">
+                                <i class="fas fa-check-circle me-2"></i> Complete Booking
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // This robust script calculates the total price in real-time.
+        document.addEventListener('DOMContentLoaded', function () {
+            const numberOfPeopleInput = document.getElementById('numberOfPeople');
+            const pricePerPersonElement = document.getElementById('price-per-person');
+            const totalPriceElement = document.getElementById('totalPrice');
+
+            if (!numberOfPeopleInput || !pricePerPersonElement || !totalPriceElement) {
+                return;
+            }
+            
+            const priceAttr = pricePerPersonElement.getAttribute('data-price');
+            if (!priceAttr) {
+                return;
+            }
+
+            const pricePerPerson = parseFloat(priceAttr);
+
+            if (isNaN(pricePerPerson)) {
+                return;
+            }
+
+            const originalFormattedPrice = pricePerPersonElement.textContent || '';
+            const numberFormatter = new Intl.NumberFormat(undefined, {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+            const currencySymbol = originalFormattedPrice.replace(/[\d,.\s]/g, '').trim();
+            const isPrefix = originalFormattedPrice.startsWith(currencySymbol);
+
+            function updateTotalPrice() {
+                const numberOfPeople = parseInt(numberOfPeopleInput.value);
+                if (numberOfPeople > 0) {
+                    const total = numberOfPeople * pricePerPerson;
+                    const formattedTotalNumber = numberFormatter.format(total);
+
+                    if (isPrefix) {
+                        totalPriceElement.textContent = currencySymbol + ' ' + formattedTotalNumber;
+                    } else {
+                        totalPriceElement.textContent = formattedTotalNumber + ' ' + currencySymbol;
+                    }
+                } else {
+                     totalPriceElement.textContent = originalFormattedPrice;
+                }
+            }
+            numberOfPeopleInput.addEventListener('input', updateTotalPrice);
+            updateTotalPrice();
+        });
+    </script>
+}
+

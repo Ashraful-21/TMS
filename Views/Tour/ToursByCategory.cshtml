@@ -1,0 +1,89 @@
+@using TMS.Models
+@model List<Tour>
+@{
+    ViewData["Title"] = "Available Tours";
+}
+
+<div class="container py-5">
+
+    <!-- Page Header -->
+    <div class="text-center mb-5 p-4 rounded-4 shadow-lg bg-gradient"
+         style="background: linear-gradient(135deg, #0066ff, #00cc99); color: white;">
+        <h1 class="fw-bold display-5">🌍 Available Tours</h1>
+        <p class="lead">Choose your perfect industrial tour and start your journey today!</p>
+    </div>
+
+    <div class="row">
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var tour in Model)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-lg border-0 rounded-4 tour-card">
+                        <div class="card-body text-center">
+                            <h5 class="card-title fw-bold text-primary">@tour.Title</h5>
+                            <h6 class="card-subtitle mb-3 text-muted">
+                                <i class="bi bi-geo-alt-fill text-danger"></i> @tour.Location
+                            </h6>
+                            <p class="card-text">@tour.Description</p>
+                        </div>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item">
+                                <i class="bi bi-clock-fill text-warning"></i> 
+                                <strong> Duration:</strong> @tour.Duration
+                            </li>
+                            <li class="list-group-item">
+                                <i class="bi bi-cash-coin text-success"></i> 
+                                <strong> Price:</strong> @tour.Price BDT
+                            </li>
+                        </ul>
+                        <div class="card-body text-center">
+                            <a asp-controller="Tour" asp-action="Details" asp-route-id="@tour.TourId" 
+                               class="btn btn-gradient btn-lg rounded-pill shadow-sm">
+                                <i class="bi bi-ticket-perforated-fill"></i> View Details & Book
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col">
+                <p class="text-center text-danger fw-bold fs-5">😔 Sorry, no tours are available in this category at the moment.</p>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- Extra Styling -->
+<style>
+    /* Button Gradient */
+    .btn-gradient {
+        background: linear-gradient(45deg, #ff6600, #ffcc00);
+        color: white;
+        border: none;
+        transition: 0.4s ease-in-out;
+    }
+    .btn-gradient:hover {
+        background: linear-gradient(45deg, #ff3300, #ff9900);
+        transform: scale(1.05);
+    }
+
+    /* Card Hover */
+    .tour-card {
+        transition: 0.4s ease-in-out;
+    }
+    .tour-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0px 15px 35px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Smooth hover for images (if added later) */
+    .tour-card img {
+        transition: transform 0.4s ease-in-out;
+    }
+    .tour-card:hover img {
+        transform: scale(1.05);
+    }
+</style>

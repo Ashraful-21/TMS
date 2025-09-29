@@ -1,0 +1,38 @@
+@model List<TMS.Models.User>
+@{
+    ViewData["Title"] = "Manage Users";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Manage Users</h1>
+        <a asp-controller="Admin" asp-action="CreateUser" class="btn btn-primary"><i class="fas fa-plus"></i> Add New User</a>
+    </div>
+
+    <table class="table table-bordered table-striped">
+        <thead class="thead-dark">
+            <tr>
+                <th>Full Name</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th style="width: 150px;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in Model)
+            {
+                <tr>
+                    <td>@user.FullName</td>
+                    <td>@user.Username</td>
+                    <td>@user.Email</td>
+                    <td><span class="badge bg-info">@user.Role</span></td>
+                    <td>
+                        <a asp-controller="Admin" asp-action="EditUser" asp-route-id="@user.UserId" class="btn btn-sm btn-warning">Edit</a>
+                        <a asp-controller="Admin" asp-action="DeleteUser" asp-route-id="@user.UserId" class="btn btn-sm btn-danger">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
